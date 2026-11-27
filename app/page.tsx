@@ -1,4 +1,4 @@
-import { Cierre } from "@/components/inicio/cierre";
+import { Cierre } from "@/components/sitio/cierre";
 import { ComoFunciona } from "@/components/inicio/como-funciona";
 import { Hero } from "@/components/inicio/hero";
 import { PorQueGava } from "@/components/inicio/por-que-gava";

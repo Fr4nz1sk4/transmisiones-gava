@@ -18,6 +18,9 @@ export const taller = {
   redes: [] as { nombre: string; url: string }[],
 } as const;
 
+// PENDIENTE: dominio definitivo (lo registra el cliente en NIC Chile).
+export const sitioUrl = "https://transmisionesgava.cl";
+
 const direccionMapa = encodeURIComponent("Nataniel Cox 1644, Santiago, Chile");
 export const mapaEmbed = `https://www.google.com/maps?q=${direccionMapa}&output=embed`;
 export const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${direccionMapa}`;

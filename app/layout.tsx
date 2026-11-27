@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { sitioUrl } from "@/lib/datos";
 import { AccionesContacto } from "@/components/sitio/acciones-contacto";
 import { Footer } from "@/components/sitio/footer";
 import { Header } from "@/components/sitio/header";
@@ -9,6 +10,7 @@ import { Header } from "@/components/sitio/header";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(sitioUrl),
   title: {
     default: "Transmisiones GAVA | Transmisiones automáticas en Santiago",
     template: "%s | Transmisiones GAVA",

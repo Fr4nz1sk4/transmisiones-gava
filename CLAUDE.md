@@ -103,6 +103,11 @@ sitio.
   componentes de cliente (como `components/sitio/menu-escritorio.tsx`).
 - En `globals.css` no poner estilos sueltos sobre etiquetas (`a`, `body`…) fuera de
   `@layer`: le ganan a las clases de Tailwind (pasó con `a { color: inherit }`).
+- En dev, si aparece "Invalid hook call" justo después de usar un componente nuevo,
+  es Vite re-optimizando dependencias (dos copias de React): reiniciar `npm run dev`.
+- En dev la primera carga de cada página es lenta (vinext no optimiza los íconos
+  de lucide con sufijo `Icon`). No afecta producción.
+- `metadataBase` (layout) usa `sitioUrl` de `lib/datos.ts`: actualizar al tener el dominio.
 - `.env.local` en dev; solo `NEXT_PUBLIC_*` llega al navegador. Las claves de Brevo y
   el secreto de Turnstile van como secretos del Worker, nunca en el código.
 - Plan gratis = **10 ms de procesador por visita**. Mantener las páginas livianas,
@@ -151,8 +156,8 @@ redes sociales, garantía, testimonios, dominio (.cl en NIC Chile).
 Campos: nombre, teléfono, correo, marca (lista), modelo, año, kilometraje,
 servicio (lista + "Necesito un diagnóstico"), descripción del problema.
 
-- Debe leer `?servicio=<slug>` de la URL y dejar ese servicio elegido (lo usan
-  las tarjetas de síntomas del Inicio).
+- Debe leer `?servicio=<slug>` y `?marca=<slug>` de la URL y dejarlos elegidos
+  (los usan las tarjetas de síntomas del Inicio y las páginas de servicio y marca).
 - Validación con zod en cliente y servidor (mismo esquema).
 - Llega al correo del taller vía Brevo; el cliente ve confirmación en pantalla.
 - Sin inicio de sesión, sin base de datos, sin PDF ni historial propio.
@@ -210,5 +215,10 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
       (provisoria), fila de marcas, síntomas, servicios (transmisiones destacada),
       por qué GAVA, cómo funciona, testimonios (oculta mientras no haya), ubicación
       con mapa diferido y cierre. Textos y datos en `lib/datos.ts`.
-- [ ] Páginas de servicios y marcas
+- [x] Páginas de servicios y marcas: índices + `[slug]` (13 páginas), con migas
+      (BreadcrumbList), preguntas frecuentes (FAQPage, acordeón con `keepMounted`),
+      título/descripción/canónica por página y 404 en español (`app/not-found.tsx`).
+      Textos en `lib/contenido/` marcados BORRADOR: validar con el taller.
+- [ ] Formulario de cotización (`/cotizar`)
+- [ ] Nosotros, Preguntas frecuentes, Contacto
 - [ ] Páginas, formulario, SEO, publicación
