@@ -77,8 +77,9 @@ sitio.
 - Preguntar antes de crear, borrar o cambiar archivos.
 - Antes de cada decisión de diseño o contenido, preguntarse: ¿esto acerca al
   usuario a cotizar o a escribir por WhatsApp?
-- **Git: Claude no ejecuta commits, push ni comandos que cambien el repo.** Entrega los
-  comandos (para Git Bash) y yo los corro. Sin "Co-Authored-By" ni menciones a Claude.
+- **Git: Claude hace los commits y el push** con mi usuario (Fr4nz1sk4,
+  franalarcon.work@gmail.com). **Sin rastro de Claude:** nada de "Co-Authored-By",
+  "Generated with Claude Code" ni menciones a Claude en commits o PRs.
 - Cuenta de GitHub: solo **Fr4nz1sk4** (repo Fr4nz1sk4/transmisiones-gava).
 - Gestor de paquetes: **npm**.
 
@@ -190,9 +191,10 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
 ## Estado actual
 
 - [x] Proyecto creado con vinext
-- [ ] Configurar shadcn/ui (Base UI, Nova) y agregar componentes:
-      button, card, input, textarea, select, field, label, navigation-menu,
-      sheet (menú celular), accordion (preguntas frecuentes), separator
-- [ ] Instalar react-hook-form, zod y @hookform/resolvers
+- [x] Configurar shadcn/ui (Base UI, estilo `base-nova`, íconos lucide, fuente Geist)
+      y agregar componentes en `components/ui/`: button, card, input, textarea,
+      select, field, label, navigation-menu, sheet (menú celular),
+      accordion (preguntas frecuentes), separator
+- [x] Instalar react-hook-form, zod (v4) y @hookform/resolvers
 - [ ] Layout base (header, footer, WhatsApp) y paleta
 - [ ] Páginas, formulario, SEO, publicación
