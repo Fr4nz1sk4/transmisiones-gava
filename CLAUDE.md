@@ -99,6 +99,10 @@ sitio.
 
 - vinext no prerenderiza en build: las páginas se generan en el servidor.
 - El `matcher` del middleware debe ser una lista explícita de rutas (sin regex).
+- `components/ui/navigation-menu.tsx` no trae `"use client"`: usarlo solo dentro de
+  componentes de cliente (como `components/sitio/menu-escritorio.tsx`).
+- En `globals.css` no poner estilos sueltos sobre etiquetas (`a`, `body`…) fuera de
+  `@layer`: le ganan a las clases de Tailwind (pasó con `a { color: inherit }`).
 - `.env.local` en dev; solo `NEXT_PUBLIC_*` llega al navegador. Las claves de Brevo y
   el secreto de Turnstile van como secretos del Worker, nunca en el código.
 - Plan gratis = **10 ms de procesador por visita**. Mantener las páginas livianas,
@@ -196,5 +200,10 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
       select, field, label, navigation-menu, sheet (menú celular),
       accordion (preguntas frecuentes), separator
 - [x] Instalar react-hook-form, zod (v4) y @hookform/resolvers
-- [ ] Layout base (header, footer, WhatsApp) y paleta
+- [x] Layout base y paleta: franja de contacto + header con menús desplegables
+      (Servicios, Marcas), menú celular (Sheet), footer de 4 columnas, barra fija
+      Cotizar/WhatsApp en celular y botón flotante de WhatsApp en escritorio.
+      Componentes en `components/sitio/`; variantes de botón `cotizar` y `whatsapp`.
+      Inicio provisorio en `app/page.tsx`.
+- [ ] Inicio definitivo
 - [ ] Páginas, formulario, SEO, publicación

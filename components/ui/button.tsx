@@ -8,6 +8,10 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        cotizar:
+          "bg-destacado text-destacado-foreground font-semibold hover:bg-destacado/90 focus-visible:ring-destacado/40",
+        whatsapp:
+          "bg-whatsapp text-whatsapp-foreground font-semibold hover:bg-whatsapp/90 focus-visible:ring-whatsapp/40",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
