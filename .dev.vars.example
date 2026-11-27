@@ -1,0 +1,19 @@
+# Claves del formulario de cotización.
+# Desarrollo: copiar este archivo como .dev.vars y completar (no se sube a GitHub).
+# Producción: cargar cada una como secreto del Worker:
+#   npx wrangler secret put BREVO_API_KEY
+#
+# Si se dejan vacías, en desarrollo el formulario funciona en "modo prueba":
+# Turnstile usa las claves de prueba de Cloudflare y los correos se muestran
+# en la consola en vez de enviarse.
+
+# Brevo (https://app.brevo.com > SMTP y API > Claves API)
+BREVO_API_KEY=
+# Remitente verificado en Brevo (idealmente del dominio del taller)
+CORREO_REMITENTE=
+# Correo del taller donde llegan las solicitudes
+CORREO_TALLER=
+
+# Cloudflare Turnstile (panel de Cloudflare > Turnstile > Agregar sitio)
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=

@@ -103,8 +103,12 @@ sitio.
   componentes de cliente (como `components/sitio/menu-escritorio.tsx`).
 - En `globals.css` no poner estilos sueltos sobre etiquetas (`a`, `body`…) fuera de
   `@layer`: le ganan a las clases de Tailwind (pasó con `a { color: inherit }`).
-- En dev, si aparece "Invalid hook call" justo después de usar un componente nuevo,
-  es Vite re-optimizando dependencias (dos copias de React): reiniciar `npm run dev`.
+- En dev, si aparece "Invalid hook call" justo después de usar un componente o
+  librería nueva, es Vite re-optimizando dependencias (dos copias de React):
+  reiniciar `npm run dev`. Pasó con el acordeón y con react-hook-form.
+- Secretos: se leen con `import { env } from "cloudflare:workers"` (ver
+  `lib/cotizacion/config.ts`). Dev: `.dev.vars`. Producción: `npx wrangler secret put`.
+  Usar `process.env.NODE_ENV` (no `import.meta.env`, TypeScript no lo reconoce aquí).
 - En dev la primera carga de cada página es lenta (vinext no optimiza los íconos
   de lucide con sufijo `Icon`). No afecta producción.
 - `metadataBase` (layout) usa `sitioUrl` de `lib/datos.ts`: actualizar al tener el dominio.
@@ -219,6 +223,11 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
       (BreadcrumbList), preguntas frecuentes (FAQPage, acordeón con `keepMounted`),
       título/descripción/canónica por página y 404 en español (`app/not-found.tsx`).
       Textos en `lib/contenido/` marcados BORRADOR: validar con el taller.
-- [ ] Formulario de cotización (`/cotizar`)
+- [x] Formulario de cotización (`/cotizar` + `/cotizar/gracias`): una página en
+      3 bloques, Server Action (`app/cotizar/acciones.ts`), esquema en
+      `lib/cotizacion/esquema.ts`, Turnstile + honeypot, correo al taller (responder
+      a = cliente) y copia al cliente vía Brevo (`lib/cotizacion/correos.ts`).
+      Sin claves funciona en "modo prueba" (ver `.dev.vars.example`).
+- [ ] Cargar secretos reales (Brevo, CORREO_TALLER, Turnstile) antes de publicar
 - [ ] Nosotros, Preguntas frecuentes, Contacto
 - [ ] Páginas, formulario, SEO, publicación
