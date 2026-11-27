@@ -231,5 +231,10 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
       a = cliente) y copia al cliente vía Brevo (`lib/cotizacion/correos.ts`).
       Sin claves funciona en "modo prueba" (ver `.dev.vars.example`).
 - [ ] Cargar secretos reales (Brevo, CORREO_TALLER, Turnstile) antes de publicar
-- [ ] Nosotros, Preguntas frecuentes, Contacto
-- [ ] Páginas, formulario, SEO, publicación
+- [x] Nosotros (historia, diferencias, garantía, galería oculta sin fotos),
+      Preguntas frecuentes (4 temas con atajos, un solo FAQPage) y Contacto
+      (tarjetas WhatsApp/Llamar/Cotizar, mapa, horario por día). Contenido en
+      `lib/contenido/nosotros.ts` y `lib/contenido/preguntas.ts` (BORRADOR);
+      horario por día en `horarioSemana` de `lib/datos.ts` (PENDIENTE confirmar).
+- [ ] SEO técnico: sitemap.xml, robots.txt, AutoRepair (LocalBusiness), Open Graph
+- [ ] Publicación: dominio, secretos, Search Console, Perfil de Empresa en Google

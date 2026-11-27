@@ -18,6 +18,18 @@ export const taller = {
   redes: [] as { nombre: string; url: string }[],
 } as const;
 
+// Horario por día. Lo usan Contacto y los datos del taller para Google (AutoRepair).
+// PENDIENTE: confirmar con el cliente (¿atienden sábado?). `null` = cerrado.
+export const horarioSemana: { dia: string; codigo: string; abre: string | null; cierra: string | null }[] = [
+  { dia: "Lunes", codigo: "Monday", abre: "09:00", cierra: "18:00" },
+  { dia: "Martes", codigo: "Tuesday", abre: "09:00", cierra: "18:00" },
+  { dia: "Miércoles", codigo: "Wednesday", abre: "09:00", cierra: "18:00" },
+  { dia: "Jueves", codigo: "Thursday", abre: "09:00", cierra: "18:00" },
+  { dia: "Viernes", codigo: "Friday", abre: "09:00", cierra: "18:00" },
+  { dia: "Sábado", codigo: "Saturday", abre: null, cierra: null },
+  { dia: "Domingo", codigo: "Sunday", abre: null, cierra: null },
+];
+
 // PENDIENTE: dominio definitivo (lo registra el cliente en NIC Chile).
 export const sitioUrl = "https://transmisionesgava.cl";
 
