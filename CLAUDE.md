@@ -151,6 +151,8 @@ redes sociales, garantía, testimonios, dominio (.cl en NIC Chile).
 Campos: nombre, teléfono, correo, marca (lista), modelo, año, kilometraje,
 servicio (lista + "Necesito un diagnóstico"), descripción del problema.
 
+- Debe leer `?servicio=<slug>` de la URL y dejar ese servicio elegido (lo usan
+  las tarjetas de síntomas del Inicio).
 - Validación con zod en cliente y servidor (mismo esquema).
 - Llega al correo del taller vía Brevo; el cliente ve confirmación en pantalla.
 - Sin inicio de sesión, sin base de datos, sin PDF ni historial propio.
@@ -204,6 +206,9 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
       (Servicios, Marcas), menú celular (Sheet), footer de 4 columnas, barra fija
       Cotizar/WhatsApp en celular y botón flotante de WhatsApp en escritorio.
       Componentes en `components/sitio/`; variantes de botón `cotizar` y `whatsapp`.
-      Inicio provisorio en `app/page.tsx`.
-- [ ] Inicio definitivo
+- [x] Inicio "síntomas primero" (`components/inicio/`): hero con foto al lado
+      (provisoria), fila de marcas, síntomas, servicios (transmisiones destacada),
+      por qué GAVA, cómo funciona, testimonios (oculta mientras no haya), ubicación
+      con mapa diferido y cierre. Textos y datos en `lib/datos.ts`.
+- [ ] Páginas de servicios y marcas
 - [ ] Páginas, formulario, SEO, publicación

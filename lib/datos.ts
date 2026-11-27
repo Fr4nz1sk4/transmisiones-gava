@@ -18,6 +18,10 @@ export const taller = {
   redes: [] as { nombre: string; url: string }[],
 } as const;
 
+const direccionMapa = encodeURIComponent("Nataniel Cox 1644, Santiago, Chile");
+export const mapaEmbed = `https://www.google.com/maps?q=${direccionMapa}&output=embed`;
+export const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${direccionMapa}`;
+
 export const enlaceWhatsapp = `https://wa.me/${taller.whatsapp}?text=${encodeURIComponent(
   taller.mensajeWhatsapp,
 )}`;
@@ -80,6 +84,75 @@ export const marcas: Marca[] = [
   { slug: "dodge", nombre: "Dodge" },
   { slug: "gmc", nombre: "GMC" },
 ];
+
+// Síntomas que el cliente reconoce (no fallas técnicas). Cada uno lleva a
+// /cotizar con el servicio ya elegido en el formulario.
+export type Sintoma = {
+  id: string;
+  titulo: string;
+  detalle: string;
+  servicio: Servicio["slug"];
+};
+
+export const sintomas: Sintoma[] = [
+  {
+    id: "patina",
+    titulo: "La caja patina",
+    detalle: "El motor se acelera pero el auto no avanza como debería.",
+    servicio: "transmisiones-automaticas",
+  },
+  {
+    id: "golpea",
+    titulo: "Golpea o da tirones al cambiar",
+    detalle: "Se siente un golpe o un tirón cuando la caja pasa de un cambio a otro.",
+    servicio: "transmisiones-automaticas",
+  },
+  {
+    id: "luz-falla",
+    titulo: "Se prendió una luz de falla",
+    detalle: "Apareció un testigo en el tablero y no sabes qué significa.",
+    servicio: "escaner-y-diagnostico",
+  },
+  {
+    id: "no-cambia",
+    titulo: "No pasa los cambios",
+    detalle: "Se queda pegado en un cambio o tarda mucho en pasar al siguiente.",
+    servicio: "transmisiones-automaticas",
+  },
+];
+
+// PENDIENTE: completar con la garantía y trayectoria reales que entregue el cliente.
+export const razones = [
+  {
+    id: "especialistas",
+    titulo: "Especialistas en transmisiones automáticas",
+    detalle: "Es lo que más hacemos, no un servicio más de la lista.",
+  },
+  {
+    id: "diagnostico",
+    titulo: "Diagnóstico con escáner antes de reparar",
+    detalle: "Te explicamos qué tiene tu auto antes de tocar nada.",
+  },
+  {
+    id: "garantia",
+    titulo: "Garantía en nuestros trabajos",
+    detalle: "Respondemos por cada reparación que hacemos.",
+  },
+  {
+    id: "ubicacion",
+    titulo: "Fácil de llegar, en Santiago centro",
+    detalle: "Estamos en Nataniel Cox 1644, Santiago.", // PENDIENTE: referencia de cómo llegar (metro, calles).
+  },
+] as const;
+
+export const pasos = [
+  { titulo: "Cotiza", detalle: "Cuéntanos qué le pasa a tu auto en el formulario o por WhatsApp." },
+  { titulo: "Revisamos", detalle: "Diagnosticamos tu auto y te explicamos la falla en simple." },
+  { titulo: "Reparamos", detalle: "Hacemos el trabajo solo con tu aprobación y con garantía." },
+] as const;
+
+// PENDIENTE: testimonios reales del cliente. Mientras esté vacío, la sección no se muestra.
+export const testimonios: { nombre: string; auto: string; texto: string }[] = [];
 
 // Enlaces simples del menú (Servicios y Marcas se arman desde sus listas).
 export const enlacesMenu = [
