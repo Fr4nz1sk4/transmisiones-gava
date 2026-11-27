@@ -103,9 +103,11 @@ sitio.
   componentes de cliente (como `components/sitio/menu-escritorio.tsx`).
 - En `globals.css` no poner estilos sueltos sobre etiquetas (`a`, `body`…) fuera de
   `@layer`: le ganan a las clases de Tailwind (pasó con `a { color: inherit }`).
-- En dev, si aparece "Invalid hook call" justo después de usar un componente o
-  librería nueva, es Vite re-optimizando dependencias (dos copias de React):
-  reiniciar `npm run dev`. Pasó con el acordeón y con react-hook-form.
+- "Invalid hook call" en dev = Vite re-optimizó dependencias a mitad de sesión
+  (dos copias de React). Solución aplicada: `environments.client.optimizeDeps.include`
+  en `vite.config.ts`. **Al usar una librería nueva en un componente de cliente,
+  agregarla a esa lista.** No ponerla en `optimizeDeps` general: aplica también al
+  entorno rsc y el servidor no arranca (`createContext is not a function`).
 - Secretos: se leen con `import { env } from "cloudflare:workers"` (ver
   `lib/cotizacion/config.ts`). Dev: `.dev.vars`. Producción: `npx wrangler secret put`.
   Usar `process.env.NODE_ENV` (no `import.meta.env`, TypeScript no lo reconoce aquí).

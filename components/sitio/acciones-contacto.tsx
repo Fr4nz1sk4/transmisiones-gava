@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { enlaceWhatsapp } from "@/lib/datos";
 import { cn } from "@/lib/utils";
@@ -7,16 +10,27 @@ import { IconoWhatsapp } from "./icono-whatsapp";
 // Cotizar y WhatsApp siempre a mano:
 // - Celular: barra fija abajo, al alcance del pulgar.
 // - Escritorio: botón flotante de WhatsApp (Cotizar ya está en el header).
+// En /cotizar (y su página de gracias) la barra muestra solo WhatsApp:
+// el botón Cotizar llevaría a la misma página.
 export function AccionesContacto() {
+  const enCotizar = usePathname().startsWith("/cotizar");
+
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t bg-card/95 p-2 backdrop-blur lg:hidden">
-        <Link
-          href="/cotizar"
-          className={cn(buttonVariants({ variant: "cotizar" }), "h-12 text-base")}
-        >
-          Cotizar
-        </Link>
+      <div
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-40 grid gap-2 border-t bg-card/95 p-2 backdrop-blur lg:hidden",
+          enCotizar ? "grid-cols-1" : "grid-cols-2",
+        )}
+      >
+        {!enCotizar && (
+          <Link
+            href="/cotizar"
+            className={cn(buttonVariants({ variant: "cotizar" }), "h-12 text-base")}
+          >
+            Cotizar
+          </Link>
+        )}
         <a
           href={enlaceWhatsapp}
           target="_blank"
