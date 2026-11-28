@@ -1,7 +1,15 @@
+import { realpathSync } from "node:fs";
 import { defineConfig } from "vite";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
+
+// Windows: VS Code abre la terminal como "c:\Users\..." (unidad en minúscula),
+// pero vinext normaliza rutas con realpath, que entrega "C:\Users\...". Con esa
+// diferencia, el build no relaciona las páginas con sus módulos y el registro de
+// Server Actions queda vacío: en producción el formulario falla con
+// "Server Action not found". Normalizar la carpeta actual lo evita.
+process.chdir(realpathSync.native(process.cwd()));
 
 export default defineConfig({
   // Pre-carga en dev las dependencias del navegador. Sin esto, Vite las descubre

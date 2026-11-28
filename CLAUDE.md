@@ -108,6 +108,13 @@ sitio.
   en `vite.config.ts`. **Al usar una librería nueva en un componente de cliente,
   agregarla a esa lista.** No ponerla en `optimizeDeps` general: aplica también al
   entorno rsc y el servidor no arranca (`createContext is not a function`).
+- **Windows + build:** `vite.config.ts` hace `process.chdir(realpathSync.native(...))`
+  al inicio. Sin eso, si la terminal está en `c:\` (minúscula, como la abre VS Code),
+  el registro de Server Actions del build queda vacío
+  (`bundle/__vinext_action_owner_manifest.js` = `{}`) y en producción el formulario
+  falla con "Server Action not found". No quitarlo.
+- **Probar en modo producción antes de publicar:** `npm run build && npm run start`
+  (puerto 4173). El modo dev no detecta errores del build.
 - Secretos: se leen con `import { env } from "cloudflare:workers"` (ver
   `lib/cotizacion/config.ts`). Dev: `.dev.vars`. Producción: `npx wrangler secret put`.
   Usar `process.env.NODE_ENV` (no `import.meta.env`, TypeScript no lo reconoce aquí).
