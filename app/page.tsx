@@ -6,6 +6,7 @@ import { Servicios } from "@/components/inicio/servicios";
 import { Sintomas } from "@/components/inicio/sintomas";
 import { Testimonios } from "@/components/inicio/testimonios";
 import { Ubicacion } from "@/components/inicio/ubicacion";
+import { DatosTaller } from "@/components/paginas/datos-taller";
 
 // Inicio "síntomas primero": cada sección empuja a cotizar o escribir por WhatsApp.
 export default function Inicio() {
@@ -19,6 +20,7 @@ export default function Inicio() {
       <Testimonios />
       <Ubicacion />
       <Cierre />
+      <DatosTaller />
     </>
   );
 }

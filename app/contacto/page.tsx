@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import { metadatosPagina } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRightIcon, ClipboardListIcon, ClockIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { Ubicacion } from "@/components/inicio/ubicacion";
+import { DatosTaller } from "@/components/paginas/datos-taller";
 import { HeroPagina } from "@/components/paginas/hero-pagina";
 import { IconoWhatsapp } from "@/components/sitio/icono-whatsapp";
 import { enlaceWhatsapp, horarioSemana, taller } from "@/lib/datos";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Contacto: dirección, horario y WhatsApp",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Contacto: dirección, horario y WhatsApp",
+  descripcion:
     "Visítanos en Nataniel Cox 1644, Santiago centro. Escríbenos por WhatsApp, llámanos o cotiza en línea la reparación de tu transmisión automática.",
-  alternates: { canonical: "/contacto" },
-};
+  ruta: "/contacto",
+});
 
 const claseTarjeta =
   "group flex h-full flex-col gap-3 rounded-xl p-6 transition-shadow hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
@@ -25,6 +27,7 @@ export default function PaginaContacto() {
         titulo="Contáctanos"
         bajada="Elige la forma que te acomode. Si tu auto tiene un problema urgente, WhatsApp es lo más rápido."
       />
+      <DatosTaller />
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <ul className="grid gap-4 md:grid-cols-3">

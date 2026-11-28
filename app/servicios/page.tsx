@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { metadatosPagina } from "@/lib/seo";
 import { Servicios } from "@/components/inicio/servicios";
 import { HeroPagina } from "@/components/paginas/hero-pagina";
 import { Cierre } from "@/components/sitio/cierre";
 
-export const metadata: Metadata = {
-  title: "Servicios: transmisiones automáticas y mantención en Santiago",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Servicios: transmisiones automáticas y mantención en Santiago",
+  descripcion:
     "Reparación de transmisiones automáticas, mantención, frenos, embrague, escáner, afinamiento y cambio de aceite para autos americanos en Santiago centro.",
-  alternates: { canonical: "/servicios" },
-};
+  ruta: "/servicios",
+});
 
 export default function PaginaServicios() {
   return (

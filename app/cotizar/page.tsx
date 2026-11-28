@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadatosPagina } from "@/lib/seo";
 import { ClockIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { FormularioCotizacion } from "@/components/cotizar/formulario-cotizacion";
@@ -9,12 +10,12 @@ import { opcionesMarca, opcionesServicio } from "@/lib/cotizacion/esquema";
 import { enlaceWhatsapp, taller } from "@/lib/datos";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Cotiza la reparación de tu auto",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Cotiza la reparación de tu auto",
+  descripcion:
     "Cotiza en línea la reparación de tu transmisión automática o la mantención de tu Ford, Chevrolet, Chrysler, Jeep, Dodge o GMC en Santiago centro.",
-  alternates: { canonical: "/cotizar" },
-};
+  ruta: "/cotizar",
+});
 
 type Props = { searchParams: Promise<{ servicio?: string; marca?: string }> };
 

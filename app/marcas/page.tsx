@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadatosPagina } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import { HeroPagina } from "@/components/paginas/hero-pagina";
@@ -6,12 +7,12 @@ import { Cierre } from "@/components/sitio/cierre";
 import { contenidoMarcas } from "@/lib/contenido/marcas";
 import { marcas } from "@/lib/datos";
 
-export const metadata: Metadata = {
-  title: "Marcas: transmisiones automáticas Ford, Chevrolet, Jeep y más",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Marcas: transmisiones automáticas Ford, Chevrolet, Jeep y más",
+  descripcion:
     "Taller especialista en transmisiones automáticas de Ford, Chevrolet, Chrysler, Jeep, Dodge y GMC en Santiago centro.",
-  alternates: { canonical: "/marcas" },
-};
+  ruta: "/marcas",
+});
 
 export default function PaginaMarcas() {
   return (

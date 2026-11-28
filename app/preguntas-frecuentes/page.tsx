@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadatosPagina } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import { TituloSeccion } from "@/components/inicio/titulo-seccion";
@@ -9,12 +10,12 @@ import { Cierre } from "@/components/sitio/cierre";
 import { temasPreguntas } from "@/lib/contenido/preguntas";
 import { servicios } from "@/lib/datos";
 
-export const metadata: Metadata = {
-  title: "Preguntas frecuentes sobre transmisiones automáticas",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Preguntas frecuentes sobre transmisiones automáticas",
+  descripcion:
     "Resolvemos las dudas más comunes sobre diagnóstico, presupuesto, garantía y reparación de cajas automáticas en nuestro taller de Santiago centro.",
-  alternates: { canonical: "/preguntas-frecuentes" },
-};
+  ruta: "/preguntas-frecuentes",
+});
 
 export default function PaginaPreguntas() {
   const todas = temasPreguntas.flatMap((t) => t.preguntas);

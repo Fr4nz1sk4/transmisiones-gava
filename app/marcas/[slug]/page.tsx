@@ -9,6 +9,7 @@ import { PreguntasFrecuentes } from "@/components/paginas/preguntas-frecuentes";
 import { Cierre } from "@/components/sitio/cierre";
 import { obtenerContenidoMarca } from "@/lib/contenido/marcas";
 import { marcas, servicios } from "@/lib/datos";
+import { metadatosPagina } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,11 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const contenido = obtenerContenidoMarca(slug);
   if (!contenido) return {};
-  return {
-    title: contenido.tituloSeo,
-    description: contenido.descripcionSeo,
-    alternates: { canonical: `/marcas/${slug}` },
-  };
+  return metadatosPagina({
+    titulo: contenido.tituloSeo,
+    descripcion: contenido.descripcionSeo,
+    ruta: `/marcas/${slug}`,
+  });
 }
 
 export default async function PaginaMarca({ params }: Props) {

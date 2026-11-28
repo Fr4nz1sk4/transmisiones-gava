@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadatosPagina } from "@/lib/seo";
 import Image from "next/image";
 import {
   CircleCheckIcon,
@@ -14,12 +15,12 @@ import { HeroPagina } from "@/components/paginas/hero-pagina";
 import { Cierre } from "@/components/sitio/cierre";
 import { diferencias, fotosTaller, garantia, historia } from "@/lib/contenido/nosotros";
 
-export const metadata: Metadata = {
-  title: "Nosotros: taller especialista en transmisiones automáticas",
-  description:
+export const metadata: Metadata = metadatosPagina({
+  titulo: "Nosotros: taller especialista en transmisiones automáticas",
+  descripcion:
     "Conoce Transmisiones GAVA: taller en Santiago centro especializado en cajas automáticas de Ford, Chevrolet, Chrysler, Jeep, Dodge y GMC. Diagnóstico y garantía.",
-  alternates: { canonical: "/nosotros" },
-};
+  ruta: "/nosotros",
+});
 
 const iconos = {
   especialistas: WrenchIcon,

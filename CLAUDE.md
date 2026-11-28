@@ -236,5 +236,15 @@ Paleta "azul marino + rojo" (ajustable cuando llegue el logo):
       (tarjetas WhatsApp/Llamar/Cotizar, mapa, horario por día). Contenido en
       `lib/contenido/nosotros.ts` y `lib/contenido/preguntas.ts` (BORRADOR);
       horario por día en `horarioSemana` de `lib/datos.ts` (PENDIENTE confirmar).
-- [ ] SEO técnico: sitemap.xml, robots.txt, AutoRepair (LocalBusiness), Open Graph
+- [x] SEO técnico: `app/sitemap.ts` (20 URLs), `app/robots.ts`, AutoRepair en
+      Inicio y Contacto (`components/paginas/datos-taller.tsx`), Open Graph por
+      página con `metadatosPagina()` de `lib/seo.ts` (toda página nueva debe usarla),
+      imagen fija `public/og.png` e ícono provisorio (`app/icon.svg`,
+      `app/apple-icon.png`). **Indexación solo en el dominio real:** `esDominioReal()`
+      compara el host con `sitioUrl`; en workers.dev/localhost robots.txt bloquea
+      todo y las páginas llevan noindex. Probar el dominio en dev con
+      `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=transmisionesgava.cl npm run dev` y
+      `curl -H "Host: transmisionesgava.cl"`.
+- [ ] Al llegar el logo: rehacer `og.png`, `icon.svg` y `apple-icon.png`, y sumar
+      `logo` a AutoRepair
 - [ ] Publicación: dominio, secretos, Search Console, Perfil de Empresa en Google
